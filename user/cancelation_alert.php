@@ -15,13 +15,13 @@
 	$c->select_query($c->sql);
 	$row=mysqli_fetch_array($c->res);
 	$u1=$row[2];
-	$u2=$_POST[txtuname];
+	$u2=$_POST['txtuname'];
 	
 	$c->sql="select payment_id from payment where payment_id=".$_REQUEST["txtpaymentno"]." and regi_id=".$_SESSION["regi_id"]."";
 	$c->select_query($c->sql);
 	$row1=mysqli_fetch_array($c->res);
 	$p1=$row1[0];
-	$p2=$_POST[txtpaymentno];
+	$p2=$_POST['txtpaymentno'];
 	
 	if($p1==$p2)
 	{

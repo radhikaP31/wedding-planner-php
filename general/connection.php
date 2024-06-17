@@ -16,7 +16,7 @@ class connection
 	
 	function connect()
 	{
-		$this->con=mysqli_connect("localhost","root","","test");
+		$this->con=mysqli_connect("localhost","root","","wedding");
 		if (mysqli_connect_errno()) {
             echo "Failed to connect to MySQL: " . mysqli_connect_error();
             exit();
@@ -24,13 +24,13 @@ class connection
 	}
 	function select_query($str)
 	{
-		$this->sql=$str;
-		$this->res=mysql_query($this->sql);
+		$this->sql = $str;
+        $this->res = mysqli_query($this->con, $this->sql);
 	}
 	function insert_update_delete($str)
 	{
-		$this->sql=$str;
-		mysql_query($this->sql);
+		$this->sql = $str;
+        mysqli_query($this->con, $this->sql);
 	}
 }
 ?>

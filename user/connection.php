@@ -26,13 +26,13 @@ class connection
 	}
 	function select_query($str)
 	{
-		$this->sql=$str;
-		$this->res=mysql_query($this->sql);
+		$this->sql = $str;
+        $this->res = mysqli_query($this->con, $this->sql);
 	}
 	function insert_update_delete($str)
 	{
-		$this->sql=$str;
-		mysql_query($this->sql);
+		$this->sql = $str;
+        mysqli_query($this->con, $this->sql);
 	}
 }
 ?>

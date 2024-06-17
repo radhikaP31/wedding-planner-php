@@ -11,7 +11,7 @@
 	include_once("connection.php");
 	$c=new connection();
 	$c->connect();
-	$date=$_POST[date_dsd];
+	$date=$_POST['date_dsd'];
 	$_SESSION["vidhi"]="vidhi";
 	$c->sql="insert into vidhi_transaction values('',".$_SESSION["regi_id"].",'".session_id()."',".$_REQUEST["drpvidhiname"].",STR_TO_DATE('$date','%d-%m-%Y'),".$_REQUEST["charge"].",'".$_REQUEST["txtdes"]."')";
 	$c->insert_update_delete($c->sql);

@@ -149,7 +149,7 @@ class cdefault {
 		Page_Unloaded();
 
 		 // Close connection
-		$conn->Close();
+		// $conn->Close();
 
 		// Go to URL if specified
 		$this->Page_Redirecting($url);

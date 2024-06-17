@@ -12,7 +12,7 @@ define('ADODB_FETCH_DEFAULT', 0);
 define('ADODB_FETCH_NUM', 1);
 define('ADODB_FETCH_ASSOC', 2);
 define('ADODB_FETCH_BOTH', 3);
-define('EW_USE_MYSQLI', FALSE && extension_loaded("mysqli"), TRUE);
+define('EW_USE_MYSQLI', FALSE && extension_loaded("mysqli"));
 
 /**
  * ADOConnection
@@ -332,7 +332,7 @@ class mysqlt_driver_ADOConnection extends ADOConnection
 					if (EW_USE_MYSQLI) {
 						$result = @mysqli_query( $this->connectionId, "CREATE DATABASE IF NOT EXISTS " . $this->database );
 					} else {
-						$result = @mysql_query( "CREATE DATABASE IF NOT EXISTS " . $this->database, $this->connectionId );
+						$result = @mysqli_query( "CREATE DATABASE IF NOT EXISTS " . $this->database, $this->connectionId );
 					}
 					if ($result === false) { // error handling if query fails
 						return false;
@@ -717,7 +717,7 @@ class mysqlt_driver_ADOConnection extends ADOConnection
 				if (EW_USE_MYSQLI) {
 					$resultId = @mysqli_query($this->connectionId,  $this->sql );
 				} else {
-					$resultId = @mysql_query( $this->sql, $this->connectionId );
+					$resultId = @mysqli_query( $this->sql, $this->connectionId );
 				}
 				$time_total = (array_sum(explode(' ', microtime())) - $time_start);
 				$this->query_time_total += $time_total;
@@ -741,7 +741,7 @@ class mysqlt_driver_ADOConnection extends ADOConnection
 				if (EW_USE_MYSQLI) {
 					$resultId = @mysqli_query($this->connectionId,  $this->sql );
 				} else {
-					$resultId = @mysql_query( $this->sql, $this->connectionId );
+					$resultId = @mysqli_query( $this->sql, $this->connectionId );
 				}
 				$time_total = (array_sum(explode(' ', microtime())) - $time_start);
 				$this->query_time_total += $time_total;
